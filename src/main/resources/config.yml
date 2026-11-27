@@ -12,7 +12,7 @@
 # ale tylko dla NOWYCH chunków. Istniejące chunki zostają.
 
 # Wersja pliku - nie zmieniaj, służy do automatycznej migracji
-version: 4
+version: 5
 
 # Poziomy logów w konsoli
 logging:
@@ -39,6 +39,11 @@ blueprints:
 # Blokada wychodzenia ponad sklepienie (gdy roof-y jest niżej niż limit świata)
 roof-protection:
   enabled: true # Blokuj stawianie bloków i teleport perłą/chorusem ponad sklepienie
+
+# Ratunek przed teleportem na sklepienie: gdy dom wyspy jest zasypany, SSB2 stawia gracza na najwyższym
+# bloku w kolumnie (bedrockowe sklepienie). Moduł przekierowuje taki teleport do domu wyspy i drąży w nim miejsce.
+teleport-rescue:
+  enabled: true # Przekierowuj teleporty na sklepienie do domu wyspy (wykopane bloki wypadają jako itemy)
 
 # Ustawienia per wymiar. Klucze: normal, nether, the_end
 # Materiały: nazwy z https://jd.papermc.io/paper/org/bukkit/Material.html

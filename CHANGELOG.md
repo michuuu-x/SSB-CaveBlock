@@ -1,7 +1,10 @@
 # Changelog
 
 ## [Unreleased]
-Ukończone zadania od ostatniej wersji: 1/3
+Ukończone zadania od ostatniej wersji: 2/3
+
+### feat
+- Ratunek teleportu (`TeleportRescueListener`): gdy dom wyspy jest zasypany, SSB2 teleportował gracza na najwyższy blok kolumny, czyli na bedrockowe sklepienie. Teraz każdy teleport na sklepienie lub wyżej jest przekierowywany do domu wyspy, w którym moduł wykopuje 2 bloki na gracza (bloki wypadają jako itemy, bedrock zostaje) i stawia `main-block` pod nogami, gdy brak podłoża. Nowy klucz `teleport-rescue.enabled` (config w wersji 5) i wiadomość `teleport-rescued` (messages w wersji 2).
 
 ### docs
 - Dodano `README.md` dla GitHuba: opis, funkcje, wymagania, szybki start, budowanie i linki do `docs.md` oraz `CHANGELOG.md`.

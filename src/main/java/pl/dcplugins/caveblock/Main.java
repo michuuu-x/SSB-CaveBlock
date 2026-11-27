@@ -12,6 +12,7 @@ import pl.dcplugins.caveblock.hook.PlaceholderApiHook;
 import pl.dcplugins.caveblock.install.GeneratorBridge;
 import pl.dcplugins.caveblock.install.GeneratorInstaller;
 import pl.dcplugins.caveblock.listener.RoofListener;
+import pl.dcplugins.caveblock.listener.TeleportRescueListener;
 import pl.dcplugins.caveblock.message.MessagesService;
 import pl.dcplugins.caveblock.schematic.SchematicInstaller;
 import pl.dcplugins.caveblock.schematic.BlueprintParser;
@@ -58,7 +59,10 @@ public final class Main extends PluginModule {
         plugin.getSchematics().registerSchematicParser(new BlueprintParser(config, log));
 
         MessagesService messages = new MessagesService(config, placeholderApi);
-        listeners = new Listener[]{new RoofListener(plugin, config, messages)};
+        listeners = new Listener[]{
+                new RoofListener(plugin, config, messages),
+                new TeleportRescueListener(plugin, config, messages)
+        };
     }
 
     /**

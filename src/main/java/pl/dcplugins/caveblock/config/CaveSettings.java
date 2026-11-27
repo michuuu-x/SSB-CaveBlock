@@ -17,6 +17,7 @@ public record CaveSettings(
         boolean autoInstallGenerator,
         BlueprintSettings blueprints,
         boolean roofProtection,
+        boolean teleportRescue,
         Map<World.Environment, WorldSettings> worlds
 ) {
 
@@ -47,6 +48,7 @@ public record CaveSettings(
                 config.getBoolean("auto-install-generator"),
                 BlueprintSettings.parse(section(config, "blueprints")),
                 config.getBoolean("roof-protection.enabled"),
+                config.getBoolean("teleport-rescue.enabled"),
                 Map.copyOf(worlds));
     }
 
