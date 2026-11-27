@@ -1,7 +1,10 @@
 # Changelog
 
 ## [Unreleased]
-Ukończone zadania od ostatniej wersji: 0/3
+Ukończone zadania od ostatniej wersji: 1/3
+
+### docs
+- Dodano `README.md` dla GitHuba: opis, funkcje, wymagania, szybki start, budowanie i linki do `docs.md` oraz `CHANGELOG.md`.
 
 ### refactor
 - Dokończono zmianę nazwy na `SSB-CaveBlock`: nazwa modułu w SSB2 to `ssb-caveblock` (folder `plugins/SuperiorSkyblock2/modules/ssb-caveblock/`), uprawnienie `dccaveblock.roof.bypass` zmienione na `ssb-caveblock.roof.bypass`.
