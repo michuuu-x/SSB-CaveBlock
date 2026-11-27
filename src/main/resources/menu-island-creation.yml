@@ -1,0 +1,55 @@
+######################################################
+##                                                  ##
+##  SSB-CaveBlock - przykładowe menu wyboru jaskini ##
+##                                                  ##
+######################################################
+#
+# To jest WZÓR menu SuperiorSkyblock2 (moduł go nie wczytuje).
+# Aby go użyć: skopiuj ten plik do plugins/SuperiorSkyblock2/menus/
+# pod nazwą island-creation.yml (zastępując oryginał) i wpisz /is admin reload.
+# Format i kolory (&) są zgodne z menu SSB2.
+
+title: '&8Wybierz swoją jaskinię...'
+previous-menu: true
+
+pattern:
+  - '~ ~ ~ ~ ~ ~ ~ ~ ~'
+  - '# # # # @ # # # #'
+  - '~ ~ ~ ~ ~ ~ ~ ~ ~'
+
+items:
+  '@':
+    schematic: 'cave' # Nazwa schematu z folderu schematics (bez .schematic); nether/end: cave_nether, cave_the_end
+    biome: LUSH_CAVES # Biom wyspy po utworzeniu
+    spawn-offset: '0, 0, 0' # Dodatkowe przesunięcie domu wyspy
+    access:
+      type: MOSSY_STONE_BRICKS
+      name: '&aDomyślna jaskinia &8(&aDostępna&8)'
+      lore:
+        - '&7Podziemna jaskinia wydrążona w litej skale.'
+        - '&7Kop, zbieraj rudy i poszerzaj swój teren!'
+        - '&7 '
+        - '&7&o(( &f&oPPM &7&oaby obejrzeć podgląd. ))'
+    no-access:
+      type: MOSSY_STONE_BRICKS
+      name: '&aDomyślna jaskinia &8(&cNiedostępna&8)'
+      lore:
+        - '&7Podziemna jaskinia wydrążona w litej skale.'
+        - '&7Kop, zbieraj rudy i poszerzaj swój teren!'
+  '#':
+    type: GRAY_STAINED_GLASS_PANE
+    name: '&f'
+  '~':
+    type: BLACK_STAINED_GLASS_PANE
+    name: '&f'
+
+sounds:
+  '@':
+    access:
+      type: BLOCK_PORTAL_AMBIENT
+      volume: 1
+      pitch: 0.2
+    no-access:
+      type: BLOCK_ANVIL_PLACE
+      volume: 0.2
+      pitch: 0.2

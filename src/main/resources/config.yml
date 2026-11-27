@@ -1,0 +1,223 @@
+#####################################################
+#                                                   #
+#    SSB-CaveBlock - moduł CaveBlock dla SSB2       #
+#                 Autor: DcPlugins                  #
+#                                                   #
+#####################################################
+#
+# Świat wysp jest w całości wypełniony skałą z rudami. Jaskinię startową
+# tworzy schemat wyspy (domyślnie cave), a teren wyspy to obszar do kopania.
+#
+# Zmiany w sekcji "worlds" działają po /is admin reload,
+# ale tylko dla NOWYCH chunków. Istniejące chunki zostają.
+
+# Wersja pliku - nie zmieniaj, służy do automatycznej migracji
+version: 4
+
+# Poziomy logów w konsoli
+logging:
+  info: true # Informacje (np. instalacja generatora, wykryte integracje)
+  debug: false # Szczegóły dla dewelopera
+  warn: true # Ostrzeżenia o problemach
+
+# Automatycznie kopiuj ten moduł do plugins/SuperiorSkyblock2/world-generator/
+# (SSB2 ładuje stamtąd generator świata wysp). Wyłącz, jeśli wgrywasz go ręcznie.
+auto-install-generator: true
+
+# Schematy jaskiń modułu trzymane są w modules/ssb-caveblock/schematic/:
+#  - domyślna jaskinia: cave (świat zwykły), cave_nether, cave_the_end,
+#  - przy starcie są kopiowane do plugins/SuperiorSkyblock2/schematics/ (SSB2 wczytuje schematy tylko stamtąd),
+#  - pliki *.blueprint (JSON) wrzucone do folderu schematics SSB2 są zamieniane na schematy (oryginał trafia do modules/ssb-caveblock/imported-blueprints/).
+# W blueprintach tabliczka z pierwszą linią [spawn_here] wyznacza miejsce pojawienia się gracza (dom wyspy).
+# Własne schematy zapisuj z powietrzem: /is admin schematic <nazwa> true - inaczej wnętrze zostanie zasypane skałą.
+blueprints:
+  install-defaults: true # Zapisz domyślną jaskinię do modules/ssb-caveblock/schematic/, jeśli jej brak (usunięte pliki wrócą przy restarcie)
+  sync-schematics: true # Kopiuj schematy z modules/ssb-caveblock/schematic/ do folderu schematics SSB2 (nadpisuje różniące się pliki)
+  import-blueprints: true # Zamieniaj pliki *.blueprint w folderze schematics na schematy SSB2
+  spawn-entities: true # Przywołuj moby, wózki i ramki zapisane w blueprincie
+
+# Blokada wychodzenia ponad sklepienie (gdy roof-y jest niżej niż limit świata)
+roof-protection:
+  enabled: true # Blokuj stawianie bloków i teleport perłą/chorusem ponad sklepienie
+
+# Ustawienia per wymiar. Klucze: normal, nether, the_end
+# Materiały: nazwy z https://jd.papermc.io/paper/org/bukkit/Material.html
+worlds:
+  normal:
+    biome: minecraft:lush_caves # Biom całego świata
+    main-block: STONE # Główna skała
+    deep-block: DEEPSLATE # Skała poniżej "deep-below-y" ("NONE" = brak)
+    deep-below-y: 0 # Poziom, poniżej którego jest deep-block
+    floor-block: BEDROCK # Podłoga świata (najniższa warstwa)
+    roof-block: BEDROCK # Sklepienie świata
+    roof-y: 319 # Poziom sklepienia (powyżej jest powietrze), max = limit świata - 1
+    # Żyły rud. "material" zastępuje main-block, "deep-material" zastępuje deep-block
+    # (oba opcjonalne, ale potrzebny jest przynajmniej jeden)
+    # veins = liczba prób żyły na chunk, size = maks. bloków w żyle
+    ores:
+      coal:
+        material: COAL_ORE
+        deep-material: DEEPSLATE_COAL_ORE
+        min-y: 0
+        max-y: 256
+        veins: 18
+        size: 14
+      iron:
+        material: IRON_ORE
+        deep-material: DEEPSLATE_IRON_ORE
+        min-y: -64
+        max-y: 256
+        veins: 14
+        size: 9
+      copper:
+        material: COPPER_ORE
+        deep-material: DEEPSLATE_COPPER_ORE
+        min-y: -16
+        max-y: 112
+        veins: 10
+        size: 10
+      gold:
+        material: GOLD_ORE
+        deep-material: DEEPSLATE_GOLD_ORE
+        min-y: -64
+        max-y: 32
+        veins: 5
+        size: 8
+      redstone:
+        material: REDSTONE_ORE
+        deep-material: DEEPSLATE_REDSTONE_ORE
+        min-y: -64
+        max-y: 16
+        veins: 6
+        size: 8
+      lapis:
+        material: LAPIS_ORE
+        deep-material: DEEPSLATE_LAPIS_ORE
+        min-y: -64
+        max-y: 64
+        veins: 3
+        size: 7
+      diamond:
+        material: DIAMOND_ORE
+        deep-material: DEEPSLATE_DIAMOND_ORE
+        min-y: -64
+        max-y: 16
+        veins: 2
+        size: 6
+      emerald:
+        material: EMERALD_ORE
+        deep-material: DEEPSLATE_EMERALD_ORE
+        min-y: 32
+        max-y: 256
+        veins: 2
+        size: 3
+      granite:
+        material: GRANITE
+        min-y: 0
+        max-y: 256
+        veins: 4
+        size: 30
+      diorite:
+        material: DIORITE
+        min-y: 0
+        max-y: 256
+        veins: 4
+        size: 30
+      andesite:
+        material: ANDESITE
+        min-y: 0
+        max-y: 256
+        veins: 4
+        size: 30
+      gravel:
+        material: GRAVEL
+        min-y: -64
+        max-y: 256
+        veins: 4
+        size: 24
+      tuff:
+        material: TUFF
+        deep-material: TUFF
+        min-y: -64
+        max-y: 0
+        veins: 4
+        size: 30
+  nether:
+    biome: minecraft:nether_wastes
+    main-block: NETHERRACK
+    deep-block: BLACKSTONE
+    deep-below-y: 20
+    floor-block: BEDROCK
+    roof-block: BEDROCK
+    roof-y: 255
+    ores:
+      quartz:
+        material: NETHER_QUARTZ_ORE
+        min-y: 0
+        max-y: 255
+        veins: 16
+        size: 12
+      nether-gold:
+        material: NETHER_GOLD_ORE
+        min-y: 0
+        max-y: 255
+        veins: 10
+        size: 10
+      gilded-blackstone:
+        deep-material: GILDED_BLACKSTONE # Bez "material" = tylko w deep-block
+        min-y: 0
+        max-y: 20
+        veins: 3
+        size: 5
+      ancient-debris:
+        material: ANCIENT_DEBRIS
+        deep-material: ANCIENT_DEBRIS
+        min-y: 8
+        max-y: 24
+        veins: 1
+        size: 3
+      glowstone:
+        material: GLOWSTONE
+        min-y: 0
+        max-y: 255
+        veins: 3
+        size: 12
+      magma:
+        material: MAGMA_BLOCK
+        min-y: 0
+        max-y: 40
+        veins: 4
+        size: 18
+      soul-soil:
+        material: SOUL_SOIL
+        min-y: 0
+        max-y: 255
+        veins: 4
+        size: 24
+      basalt:
+        material: BASALT
+        min-y: 0
+        max-y: 255
+        veins: 3
+        size: 30
+  the_end:
+    biome: minecraft:the_end
+    main-block: END_STONE
+    deep-block: NONE
+    deep-below-y: 0
+    floor-block: BEDROCK
+    roof-block: BEDROCK
+    roof-y: 255
+    ores:
+      obsidian:
+        material: OBSIDIAN
+        min-y: 0
+        max-y: 255
+        veins: 4
+        size: 10
+      purpur:
+        material: PURPUR_BLOCK
+        min-y: 0
+        max-y: 255
+        veins: 3
+        size: 16

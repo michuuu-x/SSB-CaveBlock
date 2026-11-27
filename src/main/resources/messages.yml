@@ -1,0 +1,18 @@
+# Wiadomości modułu SSB-CaveBlock (MiniMessage + hex, np. <color:#05fa11>)
+# Każda wiadomość może używać kanałów: message, message-list, actionbar,
+# title, time-title, subtitle, time-subtitle (czasy: wejście;trwanie;wyjście w sekundach)
+# Brak klucza lub pusta wartość = kanał nieużywany. Działa też PlaceholderAPI.
+
+# Wersja pliku - nie zmieniaj, służy do automatycznej migracji
+version: 1
+
+# Prefiks dodawany do "message" (w "message-list" dostępny jako <prefix>)
+prefix: "<gradient:#FF6E1B:#FFAC27><bold>CAVEBLOCK |</bold></gradient> <reset>"
+
+# Próba postawienia bloku ponad sklepieniem jaskini. Placeholdery: <roof>
+roof-build-denied:
+  actionbar: "<color:#f01f1f>Nie możesz budować ponad sklepieniem jaskini <dark_gray>(</dark_gray><white>Y <roof></white><dark_gray>)</dark_gray>"
+
+# Próba teleportu perłą/chorusem ponad sklepienie. Placeholdery: <roof>
+roof-teleport-denied:
+  message: "<color:#f01f1f>Nie możesz przedostać się ponad sklepienie jaskini<dark_gray>!</dark_gray>"
