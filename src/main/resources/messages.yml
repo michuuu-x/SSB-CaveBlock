@@ -4,7 +4,7 @@
 # Brak klucza lub pusta wartość = kanał nieużywany. Działa też PlaceholderAPI.
 
 # Wersja pliku - nie zmieniaj, służy do automatycznej migracji
-version: 2
+version: 3
 
 # Prefiks dodawany do "message" (w "message-list" dostępny jako <prefix>)
 prefix: "<gradient:#FF6E1B:#FFAC27><bold>CAVEBLOCK |</bold></gradient> <reset>"
@@ -20,3 +20,7 @@ roof-teleport-denied:
 # Teleport na sklepienie przekierowany do domu wyspy (dom był zasypany i został odkopany)
 teleport-rescued:
   actionbar: "<color:#05fa11>Dom wyspy był zasypany <dark_gray>-</dark_gray> odkopano miejsce i przeniesiono cię do niego<dark_gray>.</dark_gray>"
+
+# Gracz utknął w skale (duszenie lub teleport w blok) i wokół niego odkopano miejsce
+suffocation-rescued:
+  actionbar: "<color:#05fa11>Utknąłeś w skale <dark_gray>-</dark_gray> odkopano wokół ciebie miejsce<dark_gray>.</dark_gray>"

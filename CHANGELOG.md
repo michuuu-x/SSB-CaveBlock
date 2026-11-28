@@ -1,7 +1,13 @@
 # Changelog
 
 ## [Unreleased]
-Ukończone zadania od ostatniej wersji: 2/3
+Ukończone zadania od ostatniej wersji: 0/3
+
+### feat
+- Ratunek przed uduszeniem (`SuffocationRescueListener`): dla członków i coop wyspy obrażenia od duszenia w skale są anulowane, a wokół gracza wykopywane są 2 bloki; po teleporcie do świata wysp moduł sprawdza, czy gracz nie stoi w bloku, i go uwalnia. Nowa sekcja `suffocation-rescue` (config w wersji 6) i wiadomość `suffocation-rescued` (messages w wersji 3).
+
+### refactor
+- Drążenie miejsca na gracza wydzielone do `util/PlayerSpace`, używane przez ratunek teleportu i ratunek przed uduszeniem.
 
 ### feat
 - Ratunek teleportu (`TeleportRescueListener`): gdy dom wyspy jest zasypany, SSB2 teleportował gracza na najwyższy blok kolumny, czyli na bedrockowe sklepienie. Teraz każdy teleport na sklepienie lub wyżej jest przekierowywany do domu wyspy, w którym moduł wykopuje 2 bloki na gracza (bloki wypadają jako itemy, bedrock zostaje) i stawia `main-block` pod nogami, gdy brak podłoża. Nowy klucz `teleport-rescue.enabled` (config w wersji 5) i wiadomość `teleport-rescued` (messages w wersji 2).
@@ -73,3 +79,4 @@ Ukończone zadania od ostatniej wersji: 2/3
 - Podbicie wersji do `0.1.0-b3`.
 - Podbicie wersji do `0.1.0-b4`.
 - Podbicie wersji do `0.1.0-b5`.
+- Podbicie wersji do `0.1.0-b6`.

@@ -12,6 +12,7 @@ import pl.dcplugins.caveblock.hook.PlaceholderApiHook;
 import pl.dcplugins.caveblock.install.GeneratorBridge;
 import pl.dcplugins.caveblock.install.GeneratorInstaller;
 import pl.dcplugins.caveblock.listener.RoofListener;
+import pl.dcplugins.caveblock.listener.SuffocationRescueListener;
 import pl.dcplugins.caveblock.listener.TeleportRescueListener;
 import pl.dcplugins.caveblock.message.MessagesService;
 import pl.dcplugins.caveblock.schematic.SchematicInstaller;
@@ -61,7 +62,8 @@ public final class Main extends PluginModule {
         MessagesService messages = new MessagesService(config, placeholderApi);
         listeners = new Listener[]{
                 new RoofListener(plugin, config, messages),
-                new TeleportRescueListener(plugin, config, messages)
+                new TeleportRescueListener(plugin, config, messages),
+                new SuffocationRescueListener(plugin, config, messages)
         };
     }
 

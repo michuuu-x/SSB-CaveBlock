@@ -4,10 +4,7 @@ import com.bgsoftware.superiorskyblock.api.SuperiorSkyblock;
 import com.bgsoftware.superiorskyblock.api.island.Island;
 import com.bgsoftware.superiorskyblock.api.world.Dimension;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -16,6 +13,7 @@ import pl.dcplugins.caveblock.config.CaveSettings;
 import pl.dcplugins.caveblock.config.ConfigService;
 import pl.dcplugins.caveblock.config.WorldSettings;
 import pl.dcplugins.caveblock.message.MessagesService;
+import pl.dcplugins.caveblock.util.PlayerSpace;
 
 /**
  * Ratunek przed teleportem na sklepienie jaskini.
@@ -25,9 +23,6 @@ import pl.dcplugins.caveblock.message.MessagesService;
  * do domu wyspy i drąży w nim miejsce na gracza.
  */
 public final class TeleportRescueListener implements Listener {
-
-    /** Wysokość gracza w blokach (nogi + głowa). */
-    private static final int PLAYER_HEIGHT = 2;
 
     private final SuperiorSkyblock plugin;
     private final ConfigService config;
@@ -61,27 +56,8 @@ public final class TeleportRescueListener implements Listener {
             return;
         }
 
-        clearSpace(home, worldSettings);
+        PlayerSpace.clear(home, worldSettings.mainBlock());
         event.setTo(home);
         messages.send(event.getPlayer(), "teleport-rescued");
-    }
-
-    /** Drąży miejsce na gracza w domu wyspy i zapewnia podłoże pod nogami. Bedrocku nie rusza. */
-    private static void clearSpace(Location home, WorldSettings world) {
-        Block feet = home.getBlock();
-        for (int i = 0; i < PLAYER_HEIGHT; i++) {
-            Block block = feet.getRelative(BlockFace.UP, i);
-            if (!block.isPassable() || block.isLiquid()) {
-                if (block.getType() != Material.BEDROCK) {
-                    block.breakNaturally();
-                    block.setType(Material.AIR, false);
-                }
-            }
-        }
-
-        Block ground = feet.getRelative(BlockFace.DOWN);
-        if ((ground.isPassable() || ground.isLiquid()) && world.mainBlock() != null) {
-            ground.setType(world.mainBlock(), false);
-        }
     }
 }

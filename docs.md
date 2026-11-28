@@ -66,6 +66,7 @@ Moduł czyta też blueprinty (pliki JSON `*.blueprint`) jako zwykłe schematy SS
 | Wymiary | `normal`, `nether`, `the_end` – osobne bloki, rudy, biom i sklepienie. Generator SSB2 obsługuje wszystkie wymiary wysp. |
 | Ochrona sklepienia | Gdy `roof-y` jest niżej niż limit świata: blokada stawiania bloków i teleportu perłą/chorusem ponad sklepienie. |
 | Ratunek teleportu | Gdy dom wyspy jest zasypany, SSB2 teleportuje gracza na najwyższy blok w kolumnie, czyli na bedrockowe sklepienie. Moduł przekierowuje każdy teleport na sklepienie (lub wyżej) do domu wyspy: wykopuje 2 bloki na gracza (bloki wypadają jako itemy, bedrock zostaje) i stawia `main-block` pod nogami, jeśli brak podłoża (`teleport-rescue`). |
+| Ratunek przed uduszeniem | Członkowie i coop wyspy, na której stoją: obrażenia od duszenia w skale są anulowane, a wokół gracza wykopywane są 2 bloki (bloki wypadają jako itemy, bedrock zostaje). Dodatkowo `teleport-check-delay-ticks` po każdym teleporcie do świata wysp moduł sprawdza, czy gracz nie stoi w bloku, i w razie potrzeby go uwalnia (`suffocation-rescue`). |
 
 ## Komendy
 
@@ -74,7 +75,7 @@ Brak – moduł nie dodaje komend. Przeładowanie: globalne `/is admin reload` S
 
 | Co przeładowuje `/is admin reload` | Uwagi |
 |---|---|
-| `messages.yml`, `logging`, `roof-protection`, `teleport-rescue` | od razu |
+| `messages.yml`, `logging`, `roof-protection`, `teleport-rescue`, `suffocation-rescue` | od razu |
 | `worlds.*` | tylko nowe chunki |
 | `worlds.*.biome` | wymaga restartu (lista biomów świata jest ustalana przy jego tworzeniu) |
 | `auto-install-generator` | przy następnym starcie |
@@ -97,8 +98,8 @@ Folder: `plugins/SuperiorSkyblock2/modules/ssb-caveblock/`
 | `schematic/` | schematy jaskiń modułu (źródło kopii w `schematics/` SSB2) |
 | `menu-island-creation.yml` | wzór menu wyboru jaskini do skopiowania do `menus/island-creation.yml` SSB2 |
 | `imported-blueprints/` | oryginały zaimportowanych plików `.blueprint` |
-| `config.yml` | logi, auto-instalacja generatora, `blueprints`, `roof-protection`, `teleport-rescue`, `worlds.<wymiar>` (bloki, biom, sklepienie, rudy) |
-| `messages.yml` | `prefix`, `roof-build-denied`, `roof-teleport-denied`, `teleport-rescued` (kanały: message, message-list, actionbar, title, subtitle + czasy) |
+| `config.yml` | logi, auto-instalacja generatora, `blueprints`, `roof-protection`, `teleport-rescue`, `suffocation-rescue`, `worlds.<wymiar>` (bloki, biom, sklepienie, rudy) |
+| `messages.yml` | `prefix`, `roof-build-denied`, `roof-teleport-denied`, `teleport-rescued`, `suffocation-rescued` (kanały: message, message-list, actionbar, title, subtitle + czasy) |
 
 Oba pliki mają klucz `version` – nowe klucze są dopisywane automatycznie (bez przywracania usuniętych rud).
 

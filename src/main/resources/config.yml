@@ -12,7 +12,7 @@
 # ale tylko dla NOWYCH chunków. Istniejące chunki zostają.
 
 # Wersja pliku - nie zmieniaj, służy do automatycznej migracji
-version: 5
+version: 6
 
 # Poziomy logów w konsoli
 logging:
@@ -44,6 +44,12 @@ roof-protection:
 # bloku w kolumnie (bedrockowe sklepienie). Moduł przekierowuje taki teleport do domu wyspy i drąży w nim miejsce.
 teleport-rescue:
   enabled: true # Przekierowuj teleporty na sklepienie do domu wyspy (wykopane bloki wypadają jako itemy)
+
+# Ratunek przed uduszeniem w skale (tylko członkowie i coop wyspy, na której stoi gracz).
+# Wykopuje 2 bloki wokół gracza (bloki wypadają jako itemy, bedrock zostaje).
+suffocation-rescue:
+  enabled: true # Anuluj obrażenia od duszenia i odkop miejsce; po teleporcie uwolnij gracza stojącego w bloku
+  teleport-check-delay-ticks: 2 # Po ilu tickach od teleportu sprawdzić, czy gracz nie stoi w bloku
 
 # Ustawienia per wymiar. Klucze: normal, nether, the_end
 # Materiały: nazwy z https://jd.papermc.io/paper/org/bukkit/Material.html

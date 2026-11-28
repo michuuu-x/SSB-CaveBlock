@@ -18,6 +18,7 @@ public record CaveSettings(
         BlueprintSettings blueprints,
         boolean roofProtection,
         boolean teleportRescue,
+        SuffocationRescueSettings suffocationRescue,
         Map<World.Environment, WorldSettings> worlds
 ) {
 
@@ -49,6 +50,7 @@ public record CaveSettings(
                 BlueprintSettings.parse(section(config, "blueprints")),
                 config.getBoolean("roof-protection.enabled"),
                 config.getBoolean("teleport-rescue.enabled"),
+                SuffocationRescueSettings.parse(section(config, "suffocation-rescue")),
                 Map.copyOf(worlds));
     }
 
